@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "tpocar": 125430000, "tpicking": 98765000, "pct": 78.74, "totPocar": 45, "totalQtyPocar": 12500,
+    "qtyPicking": 9800, "cPocar": 1250, "cPicking": 980, "tpocar1": 45200000, "tpicking1": 38100000,
+    "pct1": 84.29, "qtyPocar1": 4200, "qtyPicking1": 3500, "cPocar1": 420, "cPicking1": 352,
+    "pickStart": "07:15", "pickEnd": "14:42", "totalPo": 170630000, "totalPick": 136865000,
+    "totalQtyPick": 13300, "qtyTotalOrder": 16700, "totalItemOrder": 1670, "totalItemPick": 1332,
+    "pctTotalV": 80.21, "pctTotalQ": 79.64, "pctTotalW": 80.79, "pctItem": 79.76
+  },
+  "progress": [
+    { "description": "Container Id yang disiapkan ODL", "status": "ODL", "total": 380, "rec": 380, "pct": 100, "flag": "Y", "flagPutawaySend": "", "createdAt": "" },
+    { "description": "Container Id berhasil masuk SERVER EPS", "status": "DOW", "total": 380, "rec": 375, "pct": 98.68, "flag": "Y", "flagPutawaySend": "", "createdAt": "" },
+    { "description": "Buat File Container Id Untuk EPS", "status": "CRE", "total": 375, "rec": 370, "pct": 98.67, "flag": "Y", "flagPutawaySend": "", "createdAt": "" },
+    { "description": "Container Id belum Picking EPS", "status": "DEF", "total": 370, "rec": 10, "pct": 2.70, "flag": "N", "flagPutawaySend": "", "createdAt": "" },
+    { "description": "Container Id siap masuk SCALE", "status": "PRO", "total": 360, "rec": 340, "pct": 94.44, "flag": "Y", "flagPutawaySend": "", "createdAt": "" },
+    { "description": "Container Id berhasil masuk SCALE", "status": "PUT", "total": 340, "rec": 320, "pct": 94.12, "flag": "Y", "flagPutawaySend": "Y", "createdAt": "" },
+    { "description": "Container Id multi Jalur/Allocate", "status": "ERR", "total": 5, "rec": 5, "pct": 100, "flag": "N", "flagPutawaySend": "", "createdAt": "" },
+    { "description": "Picking PDT", "status": "CON", "total": 8, "rec": 8, "pct": 100, "flag": "N", "flagPutawaySend": "", "createdAt": "" }
+  ],
+  "play": [
+    { "seq": 1, "play": "Y", "odl": 42, "toko": 15 },
+    { "seq": 2, "play": "Y", "odl": 38, "toko": 13 },
+    { "seq": 3, "play": "Y", "odl": 45, "toko": 16 },
+    { "seq": 4, "play": "N", "odl": 0, "toko": 0 },
+    { "seq": 5, "play": "N", "odl": 0, "toko": 0 }
+  ],
+  "containers": {
+    "pendingContainers": 5, "errorContainers": 8, "errorLines": 24, "hasWarning": false, "holdCount": 12
+  },
+  "aisle": [
+    { "aisle": "A01", "qtyOrder": 1500, "qtyPick": 1450, "pct": 96.67 },
+    { "aisle": "A02", "qtyOrder": 1200, "qtyPick": 1100, "pct": 91.67 },
+    { "aisle": "A03", "qtyOrder": 2000, "qtyPick": 1500, "pct": 75.00 },
+    { "aisle": "A04", "qtyOrder": 800, "qtyPick": 300, "pct": 37.50 },
+    { "aisle": "A05", "qtyOrder": 500, "qtyPick": 0, "pct": 0 }
+  ],
+  "store": [
+    { "store": "T001", "storeName": "YOGYA SUNDA", "qtyOrder": 5000, "qtyPick": 4800, "valueOrder": 50000000, "valuePick": 48000000, "pct": 96.00 },
+    { "store": "T002", "storeName": "YOGYA KEPATIHAN", "qtyOrder": 4500, "qtyPick": 4000, "valueOrder": 45000000, "valuePick": 40000000, "pct": 88.89 },
+    { "store": "T003", "storeName": "GRIYA BATUNUNGGAL", "qtyOrder": 3000, "qtyPick": 2100, "valueOrder": 30000000, "valuePick": 21000000, "pct": 70.00 },
+    { "store": "T004", "storeName": "GRIYA BUAH BATU", "qtyOrder": 2000, "qtyPick": 800, "valueOrder": 20000000, "valuePick": 8000000, "pct": 40.00 }
+  ]
+}

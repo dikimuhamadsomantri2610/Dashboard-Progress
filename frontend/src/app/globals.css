@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── White Neobrutalism Theme Variables ─────────────────────────────────── */
+:root {
+  /* Brand Colors */
+  --neo-amber:  #F59E0B;
+  --neo-blue:   #2563EB;
+  --neo-cyan:   #0891B2;
+  --neo-green:  #16A34A;
+  --neo-red:    #DC2626;
+  --neo-purple: #7C3AED;
+  --neo-ink:    #1C1917;
+  --neo-shadow: 3px 3px 0px #1C1917;
+  --neo-shadow-lg: 5px 5px 0px #1C1917;
+
+  /* shadcn/ui light palette */
+  --background: oklch(0.985 0.002 80);      /* warm white #FAFAF9 */
+  --foreground: oklch(0.18 0.006 260);       /* near-black */
+  --card: oklch(1 0 0);                      /* pure white cards */
+  --card-foreground: oklch(0.18 0.006 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.006 260);
+  --primary: oklch(0.52 0.22 260);           /* blue */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.01 80);          /* warm gray */
+  --secondary-foreground: oklch(0.18 0.006 260);
+  --muted: oklch(0.94 0.01 80);
+  --muted-foreground: oklch(0.50 0.01 260);
+  --accent: oklch(0.78 0.15 80);             /* amber */
+  --accent-foreground: oklch(0.18 0.006 260);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.005 260);
+  --input: oklch(0.92 0.005 260);
+  --ring: oklch(0.52 0.22 260);
+  --radius: 0.5rem;
+
+  /* Charts */
+  --chart-1: oklch(0.52 0.22 260);
+  --chart-2: oklch(0.65 0.18 152);
+  --chart-3: oklch(0.78 0.15 80);
+  --chart-4: oklch(0.62 0.21 27);
+  --chart-5: oklch(0.55 0.2 300);
+
+  /* Sidebar */
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.18 0.006 260);
+  --sidebar-primary: oklch(0.52 0.22 260);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.01 80);
+  --sidebar-accent-foreground: oklch(0.18 0.006 260);
+  --sidebar-border: oklch(0.88 0.005 260);
+  --sidebar-ring: oklch(0.52 0.22 260);
+}
+
+/* ─── Theme Tokens ───────────────────────────────────────────────────────── */
+@theme inline {
+  --font-sans: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── Base Layer ─────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100vh;
+  }
+}
+
+/* ─── Neobrutalism Utility Classes ───────────────────────────────────────── */
+@layer utilities {
+  /* Card with neo shadow */
+  .neo-card {
+    @apply bg-white border-2 border-[#1C1917] rounded-lg;
+    box-shadow: var(--neo-shadow);
+  }
+  .neo-card-lg {
+    @apply bg-white border-2 border-[#1C1917] rounded-xl;
+    box-shadow: var(--neo-shadow-lg);
+  }
+
+  /* Neobrutalism buttons */
+  .neo-btn {
+    @apply inline-flex items-center justify-center gap-1.5
+           border-2 border-[#1C1917] rounded-lg font-bold
+           text-sm px-3 py-1.5 cursor-pointer select-none
+           transition-all duration-100;
+    box-shadow: var(--neo-shadow);
+  }
+  .neo-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #1C1917;
+  }
+  .neo-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .neo-btn-amber  { @apply bg-amber-400 text-[#1C1917]; }
+  .neo-btn-blue   { @apply bg-blue-600 text-white; }
+  .neo-btn-cyan   { @apply bg-cyan-500 text-white; }
+  .neo-btn-green  { @apply bg-green-600 text-white; }
+  .neo-btn-red    { @apply bg-red-500 text-white; }
+  .neo-btn-ghost  { @apply bg-white text-[#1C1917]; }
+
+  /* Section header stripe */
+  .neo-section-header {
+    @apply flex items-center gap-2.5 px-4 py-3
+           border-b-2 border-[#1C1917] bg-[#1C1917] rounded-t-lg;
+  }
+
+  /* Loading pulse */
+  .neo-loading {
+    animation: neoPulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes neoPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: #F5F5F4; }
+::-webkit-scrollbar-thumb  { background: #A8A29E; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+
+/* ─── Text selection ─────────────────────────────────────────────────────── */
+::selection { background: #FCD34D; color: #1C1917; }
